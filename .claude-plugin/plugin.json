@@ -1,0 +1,10 @@
+{
+  "name": "plainlogic",
+  "version": "0.1.0",
+  "description": "Make your vibe coded tools work harder: see what the AI really built, what it decided without telling you, and what to ask for next.",
+  "author": {
+    "name": "Sooraj Ram"
+  },
+  "homepage": "https://github.com/soorajramjs/plainlogic",
+  "license": "MIT"
+}

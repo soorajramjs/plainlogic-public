@@ -1,0 +1,19 @@
+{
+  "tool": "Resume shortlister: 300 in, 10 out",
+  "read": ["shortlist.py"],
+  "steps": [
+    { "title": "Turns the job ad into rules", "detail": "AI writes 5 to 8, some must-haves", "file": "shortlist.py", "quote": "Turn this job description into 5 to 8 criteria for screening resumes." },
+    { "title": "Reads every resume", "detail": "AI rates each rule, none to strong", "file": "shortlist.py", "quote": "LEVELS = {\"none\": 0, \"partial\": 1, \"met\": 2, \"strong\": 3}" },
+    { "title": "Gives a score out of 100", "detail": "Must-haves count three times", "file": "shortlist.py", "quote": "weight = 3 if c[\"must_have\"] else 1" },
+    { "title": "Ranks everyone", "detail": "Fewest missed must-haves come first", "file": "shortlist.py", "quote": "return (r[\"missing\"], -r[\"score\"], r[\"file\"].lower())",
+      "surprise": { "title": "One near miss sinks the best", "detail": "87 out of 100 ranks below a 53", "file": "shortlist.py", "quote": "missing += c[\"must_have\"] and LEVELS[level] < 2" } },
+    { "title": "Shows you the top 10", "detail": "The rest are only in a spreadsheet", "file": "shortlist.py", "quote": "for i, r in enumerate(results[:top], 1):",
+      "surprise": { "title": "File names settle a tie", "detail": "It warns you, but A still beats Z", "file": "shortlist.py", "quote": "Which of them made this page is just file-name order" } }
+  ],
+  "asks": [
+    { "title": "Show near misses", "gain": "You make the final call", "prompt": "Under the top 10, list everyone who scored higher than the 10th person but was held back by a must-have. Show their score and which must-have it was." },
+    { "title": "Soften the rule", "gain": "Fairer, a longer shortlist", "prompt": "Only push someone down for a must-have if there is no evidence of it at all. If they partly meet it, lower their score instead of ranking them below everyone else." },
+    { "title": "Settle ties properly", "gain": "No luck with file names", "prompt": "When people tie for the last place, show all of them on the shortlist instead of cutting by file name." }
+  ],
+  "tip": { "title": "Ask what gets left out, and why", "say": "List every rule that can hide or remove a result, and show me what it left out." }
+}

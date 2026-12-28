@@ -1,0 +1,8 @@
+{
+  "name": "plainlogic",
+  "owner": { "name": "Sooraj Ram" },
+  "metadata": { "description": "PlainLogic: see what your AI really built." },
+  "plugins": [
+    { "name": "plainlogic", "source": "./", "description": "One picture of your tool's logic, with the parts you may not expect." }
+  ]
+}
