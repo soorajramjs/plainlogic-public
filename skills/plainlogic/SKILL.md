@@ -48,17 +48,17 @@ Rules for a surprise:
 ```json
 {
   "tool": "Tool name",
-  "read": ["shortlist.py", "report.py"],
+  "read": ["tracker.js"],
   "steps": [
     {
-      "title": "Ranks everyone", "detail": "Fewest missed must-haves come first",
-      "file": "shortlist.py", "quote": "an exact line copied from that file",
-      "surprise": { "title": "One near miss sinks the best", "detail": "87 out of 100 ranks below a 53",
-                    "file": "shortlist.py", "quote": "another exact line" }
+      "title": "Checks the price", "detail": "Once a day, at 9 AM",
+      "file": "tracker.js", "quote": "an exact line copied from that file",
+      "surprise": { "title": "Misses short sales", "detail": "An 8 PM sale is over by morning",
+                    "file": "tracker.js", "quote": "another exact line" }
     }
   ],
-  "asks": [ { "title": "Show near misses", "gain": "You make the final call", "prompt": "A full prompt they can send as it is" } ],
-  "tip": { "title": "Ask what gets left out, and why", "say": "a line they can put in their next project's prompt" }
+  "asks": [ { "title": "Check every hour", "gain": "Catches short sales", "prompt": "A full prompt they can send as it is" } ],
+  "tip": { "title": "Ask for the numbers it picked", "say": "a line they can put in their next project's prompt" }
 }
 ```
 - **Steps:** 3 to 7, in the order things happen, in words a 12-year-old would follow. Real numbers, never "some" or "relevant".

@@ -1,0 +1,19 @@
+{
+  "tool": "Price drop tracker",
+  "read": ["tracker.js"],
+  "steps": [
+    { "title": "You add a product link", "detail": "It opens the page and finds the price", "file": "tracker.js", "quote": "const price = await readPrice(product.link);" },
+    { "title": "Checks the price", "detail": "Once a day, at 9 AM", "file": "tracker.js", "quote": "now.getHours() === 9 && now.getMinutes() === 0",
+      "surprise": { "title": "Misses short sales", "detail": "An 8 PM sale is over by morning", "file": "tracker.js", "quote": "now.getHours() === 9 && now.getMinutes() === 0" } },
+    { "title": "Compares it", "detail": "With the last price it saw", "file": "tracker.js", "quote": "const last = prices.at(-1);",
+      "surprise": { "title": "Falls for fake sales", "detail": "Up ₹1,000, then down ₹500? \"Drop!\"", "file": "tracker.js", "quote": "const last = prices.at(-1);" } },
+    { "title": "Alerts you", "detail": "If it's lower, by any amount", "file": "tracker.js", "quote": "if (price < last) return",
+      "surprise": { "title": "A ₹1 drop counts", "detail": "Too many alerts, so you ignore them", "file": "tracker.js", "quote": "if (price < last) return" } }
+  ],
+  "asks": [
+    { "title": "Check every hour", "gain": "Catches short sales", "prompt": "Check the price every hour instead of once a day, so I don't miss sales that last only a few hours." },
+    { "title": "Compare the lowest", "gain": "No more fake sales", "prompt": "Compare the price with the lowest it has been in the last 30 days, not with the last price you saw." },
+    { "title": "Only real drops", "gain": "Fewer, better alerts", "prompt": "Only alert me if the price is at least 10% lower than what you compare it with." }
+  ],
+  "tip": { "title": "Ask for the numbers it picked", "say": "List every number and comparison you chose for me: how often, how much, and compared with what." }
+}

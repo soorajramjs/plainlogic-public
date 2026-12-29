@@ -35,8 +35,8 @@ I'd prompt, Claude would code, and the tool would work. But ask me how it worked
 
 **You ask in one line. The code needs a lot more than one line of decisions.**
 
-Say you ask for "the best 10 resumes". What does best mean? What rules someone out? What happens in a tie? You didn't say, so the AI
-decides. It has to. Then it hands you something that looks finished.
+Say you ask for an app that tells you when a price drops. How often should it look? A drop compared to what? Does ₹1 count? You
+didn't say, so the AI decides. It has to. Then it hands you something that looks finished.
 
 A crash tells you something is wrong. **A decision you didn't know about tells you nothing.** The tool runs, the answer looks right,
 and you act on it.
@@ -74,46 +74,41 @@ It isn't for finding crashes. It's for code that runs fine and does something yo
 
 ## An example
 
-Claude was given this one line:
+> "make me an app that tells me when a product's price drops"
 
-> "i get like 300 resumes for every job post. build me a tool where i drop all of them in with the job description and it gives me the
-> best 10 to interview"
-
-It built a good tool. It reads every resume, scores each person out of 100, and gives you a neat shortlist.
-
-Then its ranking was run on 300 made-up people.
-
-### The best person scored 87. They weren't on the list.
-### All 10 people on the list scored 53.
+It works. You add a link, and it alerts you when the price goes down. Here's what it's really doing:
 
 <p align="center">
-  <img src="examples/resume-shortlister/picture.svg" alt="The resume shortlister in 5 steps. Surprises: one near miss on a must-have puts an 87 out of 100 below a 53, and ties are settled by file name." width="680">
+  <img src="examples/price-tracker/picture.svg" alt="The price tracker in 4 steps. It checks once a day, so it misses short sales. It compares with the last price it saw, so it falls for fake sales. It alerts for any drop, even 1 rupee. Three prompts fix these." width="680">
 </p>
 
-**What happened?** The AI made a rule: miss one must-have, even narrowly, and you rank below everyone who missed none. Your score only
-counts after that. So someone who only partly meets "5+ years", and is excellent at everything else, comes 13th.
+**Amber shows where the logic falls short. Green lets you tweak it.** One line each:
 
-Nothing crashed. The shortlist looks finished. **You'd interview ten people, and never know who you didn't meet.**
+| What the AI picked | Where it falls short | Your tweak |
+|---|---|---|
+| Check **once a day**, at 9 AM | Misses a sale that runs from 8 to 11 PM | "Check every hour" |
+| Compare with the **last price** | The shop raises ₹2,000 to ₹3,000, then "drops" it to ₹2,500. It calls that a deal | "Compare with the lowest price in 30 days" |
+| Alert for **any drop** | You get a message for ₹1 | "Only alert me if it's at least 10% lower" |
 
-Maybe you want that rule. But it should be your call, and now you can make it:
+### The same week, before and after
 
-> "Under the top 10, list everyone who scored higher than the 10th person but was held back by a must-have. Show their score and which
-> must-have it was."
+| | Real price | Before | After your tweaks |
+|---|---|---|---|
+| **Mon** | ₹2,000 | | |
+| **Tue** | ₹1,999 | "Price drop!" *It's ₹1* | |
+| **Wed** | ₹3,000 | | |
+| **Thu** | ₹2,500 | "Price drop!" *It costs more than on Monday* | |
+| **Fri, 8 PM** | **₹1,500 for 3 hours** | *Missed it* | **"Price drop!"** |
 
-**That's the whole idea. You can't ask for that until you know the rule is there.**
+**Before: two useless alerts, and it missed the only real sale. After: one alert, the right one.**
 
-<sub>To be fair to the tool: it lets you edit the must-haves before it starts, and a spreadsheet lists everyone. But the shortlist page
-doesn't mention the 87, and Claude's message when it finished didn't mention this rule. The people are made up; the ranking is the tool's own. See for yourself:
-[its code](examples/resume-shortlister/app), or run <code>python examples/resume-shortlister/try-it.py</code>.</sub>
+Nothing was broken, so nothing told you. And you didn't need to write any code to fix it. You only needed to see what it had picked.
 
-### And a smaller one
+Next time you build anything that checks, compares or alerts, you'll say those numbers in your first prompt. **That's the part that
+piles up.**
 
-> "make me a simple app that reminds my mom to take her medicines on time, she takes 4 different ones, and i want to be able to see if she missed any"
-
-It rings when a dose is due, then every 5 minutes. **After an hour, it gives up.** The dose is marked "missed", and it never rings for
-that one again.
-
-[Picture](examples/medicine-reminder/picture.svg) · [Code](examples/medicine-reminder/app)
+<sub>This small app and its prices were made up for the example. [Here's the code](examples/price-tracker). Run
+<code>node examples/price-tracker/try-it.js</code> to see the same week, before and after.</sub>
 
 ## What you get
 
@@ -181,7 +176,7 @@ or type `/plainlogic`.
 plugin. In Claude Code, type these one at a time:
 
 ```
-/plugin marketplace add soorajramjs/plainlogic
+/plugin marketplace add soorajramjs/plainlogic-public
 /plugin install plainlogic@plainlogic
 ```
 
@@ -195,7 +190,7 @@ More in the [setup guide](docs/setup.md).
 | [`skills/plainlogic/plainlogic.mjs`](skills/plainlogic/plainlogic.mjs) | Checks every quoted line, draws the picture, decides when to speak up |
 | [`hooks/hooks.json`](hooks/hooks.json) | Connects it to Claude Code |
 | [`tests/plainlogic.test.mjs`](tests/plainlogic.test.mjs) | `node --test` runs them |
-| [`examples/`](examples) | The two tools above, with their code |
+| [`examples/`](examples) | The price tracker above, before and after |
 
 ## License
 

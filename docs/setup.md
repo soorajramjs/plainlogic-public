@@ -9,7 +9,7 @@ The command is `/plainlogic`.
 **As a plugin,** which adds the automatic parts. The command is `/plainlogic:plainlogic`:
 
 ```
-/plugin marketplace add soorajramjs/plainlogic
+/plugin marketplace add soorajramjs/plainlogic-public
 /plugin install plainlogic@plainlogic
 ```
 
@@ -17,8 +17,8 @@ Start a new session afterwards, so the "ask next" tips load.
 
 ## Try it from a folder
 ```
-git clone https://github.com/soorajramjs/plainlogic
-claude --plugin-dir ./plainlogic
+git clone https://github.com/soorajramjs/plainlogic-public
+claude --plugin-dir ./plainlogic-public
 ```
 
 ## Where things are kept
